@@ -101,6 +101,14 @@ We evaluated the system across thousands of real and synthetic images spanning d
 * **Cross-Architecture Generalization**: **85.1%** accuracy on completely unseen model architectures (held-out BigGAN test set).
 * **Key Takeaway**: Visual surface cues generalize reliably to unseen models, while frequency signatures excel at catching architecture-specific upsampling patterns.
 
+### Vision Transformer (ViT-B/16) Benchmark Extension
+We additionally trained and evaluated a **Vision Transformer (`vit_b_16`)** under the same Leave-One-Generator-Out (LOGO) protocol (`imagenet_ai_0419_biggan` held out):
+* **Held-Out Test Accuracy (`BigGAN`, $N=5,000$)**: **89.06%** (+3.98% over ResNet50's 85.08%)
+* **Held-Out Test Macro F1 / ROC-AUC**: **0.8906** / **0.9624**
+* **AI / Fake Detection Recall**: **89.60%** (reducing missed fakes from 623 to 260)
+* **In-Distribution Validation ($N=6,000$)**: **89.80%** at best checkpoint (Epoch 3) / **92.08%** at Epoch 5 (ROC-AUC **0.9633** / **0.9741**)
+* **Detailed Report & Plots**: See [results/vit/README.md](results/vit/README.md), [results/vit/VIT_VS_RESNET50_BENCHMARK.md](results/vit/VIT_VS_RESNET50_BENCHMARK.md), and [final_model_comparison.csv](final_model_comparison.csv).
+
 ---
 
 ## 🚀 Quickstart & Usage
@@ -200,7 +208,12 @@ ai-generated-image-detection/
 ├── branch_a/                   # Visual surface analysis pipeline & checkpoints
 ├── branch_b/                   # Spectral frequency (2D FFT) pipeline & checkpoints
 ├── fusion/                     # Decision ensemble & feature fusion modules
+├── results/
+│   └── vit/                    # ViT-B/16 training history, metrics, and comparison plots
 ├── samples/                    # Curated sample images for testing
+├── vit_detector.py             # Vision Transformer (ViT-B/16) LOGO train/val/test script
+├── generate_comparison_chart.py # ResNet50 vs. ViT-B/16 ROC, PR, and confusion matrix plots
+├── final_model_comparison.csv  # Unified benchmark comparison across all models
 ├── Dockerfile                  # Containerized deployment config
 └── requirements.txt            # Python dependencies
 ```
