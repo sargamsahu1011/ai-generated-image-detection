@@ -1,0 +1,58 @@
+{
+  "model_architecture": "Vision Transformer (ViT-B/16)",
+  "held_out_generator": "imagenet_ai_0419_biggan",
+  "best_epoch": 3,
+  "total_training_time_seconds": 5347.0430727005005,
+  "validation_benchmark": {
+    "sample_count": 6000,
+    "loss": 0.32554550492328904,
+    "accuracy": 0.898,
+    "macro_f1": 0.8979344966280582,
+    "macro_precision": 0.8990243398163463,
+    "macro_recall": 0.898,
+    "roc_auc": 0.9632910555555555,
+    "pr_auc": 0.9639206223408299,
+    "real_precision": 0.9192415730337079,
+    "real_recall": 0.8726666666666667,
+    "real_f1": 0.8953488372093024,
+    "fake_precision": 0.8788071065989848,
+    "fake_recall": 0.9233333333333333,
+    "fake_f1": 0.900520156046814,
+    "confusion_matrix": [
+      [
+        2618,
+        382
+      ],
+      [
+        230,
+        2770
+      ]
+    ]
+  },
+  "held_out_test_benchmark": {
+    "sample_count": 5000,
+    "loss": 0.3341561002925038,
+    "accuracy": 0.8906,
+    "macro_f1": 0.8905968098029738,
+    "macro_precision": 0.8906455648986897,
+    "macro_recall": 0.8906000000000001,
+    "roc_auc": 0.9624354399999999,
+    "pr_auc": 0.9633396520196574,
+    "real_precision": 0.8948645369995957,
+    "real_recall": 0.8852,
+    "real_f1": 0.8900060325759099,
+    "fake_precision": 0.8864265927977839,
+    "fake_recall": 0.896,
+    "fake_f1": 0.8911875870300378,
+    "confusion_matrix": [
+      [
+        2213,
+        287
+      ],
+      [
+        260,
+        2240
+      ]
+    ]
+  }
+}
